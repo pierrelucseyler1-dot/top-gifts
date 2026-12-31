@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Top Gifts overlay</title>
+<style>
+@font-face { font-family: 'Luckiest Guy'; src: url('../luckiest-guy.woff2') format('woff2'); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+#stage { position: absolute; left: 0; top: 0; width: 960px; height: 330px; transform-origin: 0 0; }
+#stage.one { width: 480px; }
+.col { position: absolute; top: 0; width: 480px; height: 330px; text-align: center; color: #fff;
+  font-family: 'Luckiest Guy', 'Segoe UI Black', 'Segoe UI Emoji', 'Arial Black', sans-serif; line-height: 1;
+  text-shadow: 0 3px 0 rgba(0,0,0,.6), -2px -2px 0 rgba(0,0,0,.6), 2px -2px 0 rgba(0,0,0,.6), -2px 2px 0 rgba(0,0,0,.6), 2px 3px 0 rgba(0,0,0,.6), 0 4px 8px rgba(0,0,0,.45); }
+#streak { left: 480px; }
+.one #streak { left: 0; }
+.col > div { position: absolute; left: 0; width: 100%; white-space: nowrap; }
+.title { top: 16px; font-size: 44px; }
+.pic { top: 54px; height: 190px; }
+.pic img { height: 190px; max-width: 300px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.pic span { font: 140px/190px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; text-shadow: none; }
+.name { top: 206px; height: 54px; font-size: 52px; line-height: 58px; }
+.value { top: 266px; font-size: 38px; color: #ffd84d; }
+.title b, .name b, .value b { display: inline-block; font-weight: normal; }
+.empty .name { top: 128px; font-size: 38px; opacity: .85; }
+.new .pic, .new .name b { animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+.bump .value b { animation: bump .25s ease-out; }
+@keyframes pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bump { 40% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .new .pic, .new .name b, .bump .value b { animation: none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="col empty" id="mogger"><div class="title"><b></b></div><div class="pic"></div><div class="name"><b></b></div><div class="value"><b></b></div></div>
+  <div class="col empty" id="streak"><div class="title"><b></b></div><div class="pic"></div><div class="name"><b></b></div><div class="value"><b></b></div></div>
+</div>
+<script src="overlay.js"></script>
+</body>
+</html>

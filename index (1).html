@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Top Gifts</title>
+<style>
+@font-face { font-family: 'Luckiest Guy'; src: url('luckiest-guy.woff2') format('woff2'); }
+:root { color-scheme: dark; --bg: #10203a; --card: #1a2f52; --line: #35507d; --text: #f3f7ff; --soft: #b4c4e0; --gold: #ffd84d; --good: #6fe08c; --bad: #ff9a8a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 'Segoe UI', system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 60px; }
+h1, h2 { font-family: 'Luckiest Guy', sans-serif; font-weight: normal; line-height: 1.1; margin: 0; }
+h1 { font-size: 34px; color: var(--gold); }
+h2 { font-size: 21px; margin-bottom: 12px; }
+section { background: var(--card); border-radius: 14px; padding: 20px; margin-top: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 0; } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+label { display: block; color: var(--soft); font-size: 14px; flex: 1 1 130px; }
+input, select { width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+button { padding: 10px 16px; font: inherit; font-weight: 600; color: var(--text); background: #2b4678; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+button:hover { background: #36558f; }
+button.main { background: var(--gold); border-color: var(--gold); color: #241c00; }
+button.main:hover { background: #ffe48a; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+#status { margin: 14px 0 0; overflow-wrap: anywhere; }
+#status::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; background: var(--soft); }
+#status.live::before { background: var(--good); }
+#status.waiting::before, #status.connecting::before { background: var(--gold); }
+#status.error::before { background: var(--bad); }
+#preview { display: block; color-scheme: light; width: 100%; aspect-ratio: 960 / 330; border: 0; border-radius: 10px; background: linear-gradient(160deg, #3f6d4a, #27456b); }
+#testing { margin: 10px 0 0; color: var(--gold); }
+p { margin: 0 0 12px; color: var(--soft); }
+code { display: block; padding: 10px 12px; margin: 4px 0 10px; user-select: all; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); overflow-wrap: anywhere; font-size: 15px; }
+.link { margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.link strong { grid-column: 1 / -1; }
+.link code { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 7px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+li:first-child { border-top: 0; }
+li { display: flex; gap: 10px; align-items: center; }
+li img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+#picked { margin: 12px 0; min-height: 1.5em; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 380px; overflow-y: auto; padding: 4px; }
+#grid button { padding: 8px 4px; font-size: 13px; font-weight: 400; line-height: 1.25; background: var(--bg); overflow-wrap: anywhere; }
+#grid button[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+#grid img { display: block; width: 56px; height: 56px; margin: 0 auto 4px; object-fit: contain; }
+details { margin-top: 14px; } summary { cursor: pointer; color: var(--soft); }
+details > * + * { margin-top: 12px; }
+[hidden] { display: none !important; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+ol { margin: 0 0 14px; padding-left: 22px; color: var(--soft); } ol li { display: list-item; padding: 3px 0; border: 0; }
+a { color: var(--gold); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Top Gifts</h1>
+
+  <section>
+    <h2>1. Your TikTok live</h2>
+    <form class="row" id="connect">
+      <label>TikTok username<input id="username" placeholder="@yourname" autocomplete="off" spellcheck="false"></label>
+      <label>Euler Stream key<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+      <button class="main">Check</button>
+    </form>
+    <div id="status" role="status">Get a free key at <a href="https://www.eulerstream.com" target="_blank" rel="noopener">eulerstream.com</a>. It lets this page read your gifts.</div>
+  </section>
+
+  <section>
+    <h2>2. Add it to your stream</h2>
+    <p>Add each one as its own Link source in TikTok LIVE Studio. In OBS, use a Browser source, 480 wide and 330 high.</p>
+    <div class="link"><strong id="nameA">Top Mogger</strong><code id="linkA"></code><button type="button" class="main" data-copy="linkA">Copy</button></div>
+    <div class="link"><strong id="nameB">Top Streak</strong><code id="linkB"></code><button type="button" class="main" data-copy="linkB">Copy</button></div>
+    <p style="margin:12px 0 0">Your key is inside these links, so don't share them. You can close this page after copying.</p>
+    <details>
+      <summary>Both together in one link</summary>
+      <div class="link"><code id="linkAll"></code><button type="button" data-copy="linkAll">Copy</button></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Try it out</h2>
+    <iframe id="preview" title="Overlay preview"></iframe>
+    <div class="row" style="margin-top:14px">
+      <button type="button" data-test='[47,"Rosie",1,1]'>1 Rose</button>
+      <button type="button" data-test='[100,"Mia",5,23]'>23 Finger Hearts</button>
+      <button type="button" data-test='[47,"Max",1,800]'>800 Roses</button>
+      <button type="button" data-test='[728,"Sam",2150,1]'>2,150 coin Whale Diving</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <details id="gallery">
+      <summary>Try any of the 980 gifts</summary>
+      <form class="row" id="try">
+        <label style="flex-basis:220px">Find a gift<input id="find" type="search" autocomplete="off"></label>
+        <label>Sender<input id="tName" maxlength="40" value="Test viewer"></label>
+        <label>Coins each<input id="tCoins" type="number" min="0" value="1"></label>
+        <label>How many<input id="tCount" type="number" min="1" value="1"></label>
+        <button class="main">Send test</button>
+      </form>
+      <div id="picked" role="status"></div>
+      <div id="grid"></div>
+      <button type="button" id="more" hidden>Show more</button>
+    </details>
+    <p style="margin:14px 0 0">Tests only show here, never on your live.</p>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <div class="row">
+      <label>Left title<input id="t1" maxlength="24" value="Top Mogger"></label>
+      <label>Right title<input id="t2" maxlength="24" value="Top Streak"></label>
+      <label style="flex-basis:260px">Top Mogger goes by<select id="by">
+        <option value="total">All coins in one streak (800 Roses = 800)</option>
+        <option value="each">Price of one gift (800 Roses = 1)</option>
+      </select></label>
+    </div>
+    <p style="margin:12px 0 0">Settings are part of the links. Copy the links again after changing them.</p>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
